@@ -41,16 +41,28 @@ namespace APIVerve.API.InvoiceGenerator
         public string From_city { get; set; }
 
         /// <summary>
-        /// The state of the person or company issuing the invoice
+        /// The state, province or region of the person or company issuing the invoice (optional; left out of the address when blank)
         /// </summary>
         [JsonProperty("from_state")]
         public string From_state { get; set; }
 
         /// <summary>
-        /// The zip code of the person or company issuing the invoice
+        /// The postal or ZIP code of the person or company issuing the invoice (optional; any country's format)
         /// </summary>
         [JsonProperty("from_zip")]
         public string From_zip { get; set; }
+
+        /// <summary>
+        /// The country of the person or company issuing the invoice, printed as its own address line (optional)
+        /// </summary>
+        [JsonProperty("from_country")]
+        public string From_country { get; set; }
+
+        /// <summary>
+        /// VAT, GST, ABN or other tax registration number of the person or company issuing the invoice, printed as a Tax ID line (optional)
+        /// </summary>
+        [JsonProperty("from_taxId")]
+        public string From_taxId { get; set; }
 
         /// <summary>
         /// The name of the person or company being invoiced
@@ -71,16 +83,28 @@ namespace APIVerve.API.InvoiceGenerator
         public string To_city { get; set; }
 
         /// <summary>
-        /// The state of the person or company being invoiced
+        /// The state, province or region of the person or company being invoiced (optional; left out of the address when blank)
         /// </summary>
         [JsonProperty("to_state")]
         public string To_state { get; set; }
 
         /// <summary>
-        /// The zip code of the person or company being invoiced
+        /// The postal or ZIP code of the person or company being invoiced (optional; any country's format)
         /// </summary>
         [JsonProperty("to_zip")]
         public string To_zip { get; set; }
+
+        /// <summary>
+        /// The country of the person or company being invoiced, printed as its own address line (optional)
+        /// </summary>
+        [JsonProperty("to_country")]
+        public string To_country { get; set; }
+
+        /// <summary>
+        /// VAT, GST, ABN or other tax registration number of the person or company being invoiced, printed as a Tax ID line (optional)
+        /// </summary>
+        [JsonProperty("to_taxId")]
+        public string To_taxId { get; set; }
 
         /// <summary>
         /// The job or project associated with the invoice
@@ -113,13 +137,19 @@ namespace APIVerve.API.InvoiceGenerator
         public double? SalesTax { get; set; }
 
         /// <summary>
-        /// Public http(s) URL of an image to use as the invoice logo (max 2 MB, fetched with a 5 second timeout; a placeholder logo is used if it can't be loaded)
+        /// Label for the tax row, for example VAT or GST (default: Sales Tax)
+        /// </summary>
+        [JsonProperty("taxLabel")]
+        public string TaxLabel { get; set; }
+
+        /// <summary>
+        /// Public http(s) URL of an image to use as the invoice logo (max 2 MB, fetched with a 5 second timeout). The invoice has no logo when this is omitted or the image can't be loaded
         /// </summary>
         [JsonProperty("logoURL")]
         public string LogoURL { get; set; }
 
         /// <summary>
-        /// The currency for the invoice
+        /// The currency code for the invoice; amounts are labelled with it and use its decimal places
         /// </summary>
         [JsonProperty("currency")]
         public string Currency { get; set; }
