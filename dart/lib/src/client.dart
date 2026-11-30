@@ -54,20 +54,25 @@ final _formatPatterns = {
 /// * [fromName] (required) - The name of the person or company issuing the invoice
 /// * [fromStreet] (required) - The street address of the person or company issuing the invoice
 /// * [fromCity] (required) - The city of the person or company issuing the invoice
-/// * [fromState] (required) - The state of the person or company issuing the invoice [maxLength: 2]
-/// * [fromZip] (required) - The zip code of the person or company issuing the invoice [minLength: 5, maxLength: 10]
+/// * [fromState] - The state, province or region of the person or company issuing the invoice (optional; left out of the address when blank) [maxLength: 50]
+/// * [fromZip] - The postal or ZIP code of the person or company issuing the invoice (optional; any country's format) [minLength: 2, maxLength: 12]
+/// * [fromCountry] - The country of the person or company issuing the invoice, printed as its own address line (optional) [maxLength: 60]
+/// * [fromTaxId] - VAT, GST, ABN or other tax registration number of the person or company issuing the invoice, printed as a Tax ID line (optional) [maxLength: 40]
 /// * [toName] (required) - The name of the person or company being invoiced
 /// * [toStreet] (required) - The street address of the person or company being invoiced
 /// * [toCity] (required) - The city of the person or company being invoiced
-/// * [toState] (required) - The state of the person or company being invoiced [maxLength: 2]
-/// * [toZip] (required) - The zip code of the person or company being invoiced [minLength: 5, maxLength: 10]
+/// * [toState] - The state, province or region of the person or company being invoiced (optional; left out of the address when blank) [maxLength: 50]
+/// * [toZip] - The postal or ZIP code of the person or company being invoiced (optional; any country's format) [minLength: 2, maxLength: 12]
+/// * [toCountry] - The country of the person or company being invoiced, printed as its own address line (optional) [maxLength: 60]
+/// * [toTaxId] - VAT, GST, ABN or other tax registration number of the person or company being invoiced, printed as a Tax ID line (optional) [maxLength: 40]
 /// * [job] - The job or project associated with the invoice
 /// * [paymentTerms] - The payment terms for the invoice
 /// * [dueDate] - The due date for the invoice (YYYY-MM-DD format) [format: date]
 /// * [discount] - The discount to be applied to the invoice [min: 0]
 /// * [salesTax] - The sales tax rate for the invoice as a percentage, applied to the subtotal after discount (e.g. 7.5 for 7.5%) [min: 0, max: 100]
-/// * [logoURL] - Public http(s) URL of an image to use as the invoice logo (max 2 MB, fetched with a 5 second timeout; a placeholder logo is used if it can't be loaded) [format: url]
-/// * [currency] - The currency for the invoice
+/// * [taxLabel] - Label for the tax row, for example VAT or GST (default: Sales Tax) [maxLength: 30]
+/// * [logoURL] - Public http(s) URL of an image to use as the invoice logo (max 2 MB, fetched with a 5 second timeout). The invoice has no logo when this is omitted or the image can't be loaded [format: url]
+/// * [currency] - The currency code for the invoice; amounts are labelled with it and use its decimal places
 /// * [items] (required) - The items being invoiced, one object per line: qty, description, unit_price
 class InvoicegeneratorClient {
   final String apiKey;
@@ -81,18 +86,23 @@ class InvoicegeneratorClient {
     'from_name': ValidationRule(type: 'string', required: true),
     'from_street': ValidationRule(type: 'string', required: true),
     'from_city': ValidationRule(type: 'string', required: true),
-    'from_state': ValidationRule(type: 'string', required: true, maxLength: 2),
-    'from_zip': ValidationRule(type: 'string', required: true, minLength: 5, maxLength: 10),
+    'from_state': ValidationRule(type: 'string', required: false, maxLength: 50),
+    'from_zip': ValidationRule(type: 'string', required: false, minLength: 2, maxLength: 12),
+    'from_country': ValidationRule(type: 'string', required: false, maxLength: 60),
+    'from_taxId': ValidationRule(type: 'string', required: false, maxLength: 40),
     'to_name': ValidationRule(type: 'string', required: true),
     'to_street': ValidationRule(type: 'string', required: true),
     'to_city': ValidationRule(type: 'string', required: true),
-    'to_state': ValidationRule(type: 'string', required: true, maxLength: 2),
-    'to_zip': ValidationRule(type: 'string', required: true, minLength: 5, maxLength: 10),
+    'to_state': ValidationRule(type: 'string', required: false, maxLength: 50),
+    'to_zip': ValidationRule(type: 'string', required: false, minLength: 2, maxLength: 12),
+    'to_country': ValidationRule(type: 'string', required: false, maxLength: 60),
+    'to_taxId': ValidationRule(type: 'string', required: false, maxLength: 40),
     'job': ValidationRule(type: 'string', required: false),
     'paymentTerms': ValidationRule(type: 'string', required: false),
     'dueDate': ValidationRule(type: 'string', required: false, format: 'date'),
     'discount': ValidationRule(type: 'number', required: false, min: 0),
     'salesTax': ValidationRule(type: 'number', required: false, min: 0, max: 100),
+    'taxLabel': ValidationRule(type: 'string', required: false, maxLength: 30),
     'logoURL': ValidationRule(type: 'string', required: false, format: 'url'),
     'currency': ValidationRule(type: 'string', required: false),
     'items': ValidationRule(type: 'array', required: true),

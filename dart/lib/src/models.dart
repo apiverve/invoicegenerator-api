@@ -80,13 +80,13 @@ class InvoicegeneratorRequest {
   String fromName;
   String fromStreet;
   String fromCity;
-  String fromState;
-  String fromZip;
+  String? fromState;
+  String? fromZip;
   String toName;
   String toStreet;
   String toCity;
-  String toState;
-  String toZip;
+  String? toState;
+  String? toZip;
   String? job;
   String? paymentTerms;
   num? discount;
@@ -101,13 +101,13 @@ class InvoicegeneratorRequest {
     required this.fromName,
     required this.fromStreet,
     required this.fromCity,
-    required this.fromState,
-    required this.fromZip,
+    this.fromState,
+    this.fromZip,
     required this.toName,
     required this.toStreet,
     required this.toCity,
-    required this.toState,
-    required this.toZip,
+    this.toState,
+    this.toZip,
     this.job,
     this.paymentTerms,
     this.discount,
@@ -123,13 +123,13 @@ class InvoicegeneratorRequest {
       'from_name': fromName,
       'from_street': fromStreet,
       'from_city': fromCity,
-      'from_state': fromState,
-      'from_zip': fromZip,
+      if (fromState != null) 'from_state': fromState,
+      if (fromZip != null) 'from_zip': fromZip,
       'to_name': toName,
       'to_street': toStreet,
       'to_city': toCity,
-      'to_state': toState,
-      'to_zip': toZip,
+      if (toState != null) 'to_state': toState,
+      if (toZip != null) 'to_zip': toZip,
       if (job != null) 'job': job,
       if (paymentTerms != null) 'paymentTerms': paymentTerms,
       if (discount != null) 'discount': discount,
