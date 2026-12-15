@@ -137,7 +137,10 @@ paths:
                   description: The payment terms for the invoice
                 dueDate:
                   type: string
-                  description: The due date for the invoice (YYYY-MM-DD format)
+                  description: >-
+                    The due date for the invoice (YYYY-MM-DD format). When
+                    omitted it is the invoice date plus N days for Net N payment
+                    terms, otherwise the invoice date
                 discount:
                   type: number
                   description: The discount to be applied to the invoice
@@ -166,7 +169,8 @@ paths:
                   type: string
                   description: >-
                     The items being invoiced, one object per line: qty,
-                    description, unit_price
+                    description, unit_price (quantity and price are accepted as
+                    aliases)
               required:
                 - invoiceNumber
                 - from_name
