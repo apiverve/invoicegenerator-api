@@ -119,7 +119,7 @@ namespace APIVerve.API.InvoiceGenerator
         public string PaymentTerms { get; set; }
 
         /// <summary>
-        /// The due date for the invoice (YYYY-MM-DD format)
+        /// The due date for the invoice (YYYY-MM-DD format). When omitted it is the invoice date plus N days for Net N payment terms, otherwise the invoice date
         /// </summary>
         [JsonProperty("dueDate")]
         public string DueDate { get; set; }
@@ -155,7 +155,7 @@ namespace APIVerve.API.InvoiceGenerator
         public string Currency { get; set; }
 
         /// <summary>
-        /// The items being invoiced, one object per line: qty, description, unit_price
+        /// The items being invoiced, one object per line: qty, description, unit_price (quantity and price are accepted as aliases)
         /// </summary>
         [JsonProperty("items")]
         public object Items { get; set; }
