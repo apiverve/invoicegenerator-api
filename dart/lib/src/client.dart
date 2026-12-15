@@ -67,13 +67,13 @@ final _formatPatterns = {
 /// * [toTaxId] - VAT, GST, ABN or other tax registration number of the person or company being invoiced, printed as a Tax ID line (optional) [maxLength: 40]
 /// * [job] - The job or project associated with the invoice
 /// * [paymentTerms] - The payment terms for the invoice
-/// * [dueDate] - The due date for the invoice (YYYY-MM-DD format) [format: date]
+/// * [dueDate] - The due date for the invoice (YYYY-MM-DD format). When omitted it is the invoice date plus N days for Net N payment terms, otherwise the invoice date [format: date]
 /// * [discount] - The discount to be applied to the invoice [min: 0]
 /// * [salesTax] - The sales tax rate for the invoice as a percentage, applied to the subtotal after discount (e.g. 7.5 for 7.5%) [min: 0, max: 100]
 /// * [taxLabel] - Label for the tax row, for example VAT or GST (default: Sales Tax) [maxLength: 30]
 /// * [logoURL] - Public http(s) URL of an image to use as the invoice logo (max 2 MB, fetched with a 5 second timeout). The invoice has no logo when this is omitted or the image can't be loaded [format: url]
 /// * [currency] - The currency code for the invoice; amounts are labelled with it and use its decimal places
-/// * [items] (required) - The items being invoiced, one object per line: qty, description, unit_price
+/// * [items] (required) - The items being invoiced, one object per line: qty, description, unit_price (quantity and price are accepted as aliases)
 class InvoicegeneratorClient {
   final String apiKey;
   final String baseUrl;
